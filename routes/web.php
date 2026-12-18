@@ -3,8 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\KasirController;
-use App\Http\Controllers\MenuManagementController;
-use App\Http\Controllers\IngredientController;
 use App\Http\Controllers\RiwayatController;
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login')->middleware('guest');
@@ -19,7 +17,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::delete('/riwayat-transaksi/{id}', [App\Http\Controllers\TransaksiController::class, 'destroy'])->name('transaksi.destroy');
-Route::get('/', [\App\Http\Controllers\RedirectController::class, 'home'])->middleware('auth')->name('home');
+Route::get('/', [\App\Http\Controllers\RedirectController::class, 'home'])->name('home');
 
 Route::get('/simulasi-lunas/{order_id}', function($order_id) {
     $order = \App\Models\Order::where('order_number', $order_id)->first();
@@ -30,17 +28,5 @@ Route::get('/simulasi-lunas/{order_id}', function($order_id) {
     return "Order ID tidak ditemukan.";
 });
 
-Route::middleware(['auth'])->group(function () {
-    Route::resource('kelola-menu', MenuManagementController::class);
-    Route::post('kelola-menu/category', [MenuManagementController::class, 'storeCategory'])->name('kelola-menu.storeCategory');
-    Route::delete('kelola-menu/category/{id}', [MenuManagementController::class, 'destroyCategory'])->name('kelola-menu.destroyCategory');
-});
-
-Route::get('/kelola-stok', [IngredientController::class, 'index'])->name('kelola-stok.index');
-Route::post('/kelola-stok', [IngredientController::class, 'store'])->name('kelola-stok.store');
-Route::put('/kelola-stok/{id}', [IngredientController::class, 'update'])->name('kelola-stok.update');
-Route::delete('/kelola-stok/{id}', [IngredientController::class, 'destroy'])->name('kelola-stok.destroy');
-
 Route::get('/riwayat', [RiwayatController::class, 'index'])->name('riwayat.index');
-Route::get('/riwayat/{id}/struk', [RiwayatController::class, 'showStruk'])->name('riwayat.struk');
 Route::delete('/transaksi/{id}', [RiwayatController::class, 'destroy'])->name('transaksi.destroy');

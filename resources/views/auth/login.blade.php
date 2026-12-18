@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Daily Coffee POS</title>
+    <title>Login - ITFest POS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         body, button, input { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-[#FAF8F5] flex items-center justify-center h-screen selection:bg-[#244C38] selection:text-white">
-
-    <div class="bg-white p-10 rounded-3xl w-full max-w-md border border-[#EAE7E1] shadow-[0_10px_30px_rgba(28,34,32,0.03)] text-center">
-        
-        <div class="mb-6 flex flex-col items-center justify-center">
-            <img src="{{ asset('images/Logo-Kopi-Daily.png') }}" alt="Daily Coffee Logo" class="w-28 h-28 object-contain mb-2">
-            <h1 class="text-2xl font-extrabold text-[#1C2220] tracking-tight">Daily Coffee</h1>
-            <p class="text-xs font-semibold text-[#7A827E] mt-1 tracking-widest uppercase">Point of Sales System</p>
+<body class="flex h-screen items-center justify-center bg-slate-50 selection:bg-itfest selection:text-white">
+    <div class="w-full max-w-md rounded-[32px] border border-slate-200 bg-white p-8 shadow-sm sm:p-10">
+        <div class="mb-7 flex flex-col items-center justify-center text-center">
+            <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 p-2 ring-1 ring-slate-100">
+                <img src="{{ asset('images/LogoITF.png') }}" alt="ITFest Logo" class="h-10 w-10 object-contain">
+            </div>
+            <h1 class="text-3xl font-black tracking-tight text-slate-800">ITFest POS</h1>
+            <p class="mt-1 text-[10px] font-extrabold uppercase tracking-[0.3em] text-slate-400">Point of Sales System</p>
         </div>
 
         @if ($errors->any())
-            <div class="bg-[#FFF5F5] text-[#D9534F] border border-[#FFE0E0] rounded-xl p-3 text-sm mb-6 text-center font-medium">
+            <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-center text-sm font-semibold text-rose-600">
                 {{ $errors->first() }}
             </div>
         @endif
@@ -31,32 +31,31 @@
             @csrf
 
             <div>
-                <label class="block text-xs font-bold text-[#4A524F] uppercase tracking-wider mb-2">Email Address</label>
+                <label class="mb-2 block text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-500">Email Address</label>
                 <input type="email" name="email" value="{{ old('email') }}" required
-                    class="w-full px-4 py-3 border border-[#EAE7E1] rounded-xl focus:outline-none focus:border-[#244C38] focus:ring-2 focus:ring-[#244C38]/15 bg-[#FAF8F5]/50 text-[#1C2220] font-medium transition-all"
-                    placeholder="cashier@dailycoffee.com">
+                    class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 transition-all placeholder:text-slate-400 focus:border-itfest focus:bg-white focus:outline-none focus:ring-2 focus:ring-itfest/20"
+                    placeholder="kasir@itfest.com">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-[#4A524F] uppercase tracking-wider mb-2">Password</label>
+                <label class="mb-2 block text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-500">Password</label>
                 <input type="password" name="password" required
-                    class="w-full px-4 py-3 border border-[#EAE7E1] rounded-xl focus:outline-none focus:border-[#244C38] focus:ring-2 focus:ring-[#244C38]/15 bg-[#FAF8F5]/50 text-[#1C2220] font-medium transition-all"
+                    class="w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 transition-all placeholder:text-slate-400 focus:border-itfest focus:bg-white focus:outline-none focus:ring-2 focus:ring-itfest/20"
                     placeholder="••••••••">
             </div>
 
-            <div class="flex items-center justify-between text-sm text-[#7A827E]">
-                <label class="flex items-center space-x-2 cursor-pointer">
-                    <input type="checkbox" name="remember" class="rounded border-[#D5D2CC] text-[#244C38] focus:ring-[#244C38]">
-                    <span class="font-medium text-xs">Remember Me</span>
+            <div class="flex items-center justify-between text-sm text-slate-600">
+                <label class="flex cursor-pointer items-center gap-2">
+                    <input type="checkbox" name="remember" class="h-4 w-4 rounded border-slate-300 text-itfest focus:ring-itfest">
+                    <span class="text-xs font-medium">Remember Me</span>
                 </label>
             </div>
 
             <button type="submit"
-                class="w-full bg-[#244C38] hover:bg-[#1A3829] text-white font-bold py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-[#244C38]/15 tracking-wider text-xs uppercase">
+                class="w-full rounded-2xl bg-itfest py-3.5 text-xs font-extrabold uppercase tracking-[0.22em] text-white shadow-md shadow-itfest/20 transition-all hover:bg-opacity-90">
                 Sign In
             </button>
         </form>
     </div>
-
 </body>
 </html>

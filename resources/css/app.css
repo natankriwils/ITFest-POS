@@ -6,6 +6,53 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-itfest: #1d4ed8;
+    --color-itfest-hover: #1e40af;
+    --color-itfest-light: #eff6ff;
+    --color-itfest-accent: #3b82f6;
+    --color-itfest-cream: #f8f2ea;
+    --color-itfest-sand: #e7dccb;
+}
+
+:root {
+    color-scheme: light;
+}
+
+html, body {
+    min-height: 100%;
+    background: linear-gradient(180deg, #f7f0e9 0%, #fdfaf6 100%);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #1c2220;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1eee9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c7b8a3;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #9d8769;
 }
